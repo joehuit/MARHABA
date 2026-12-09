@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --marhaba-navy: #0B1528;
+  --marhaba-navy-mid: #101E3F;
+  --marhaba-blue: #234292;
+  --marhaba-cyan: #38CAC8;
+  --marhaba-surface: #F7F9FC;
+  --marhaba-card: #FFFFFF;
+  --marhaba-border: #E2E8F0;
+  --marhaba-ink: #0F172A;
+  --marhaba-muted: #475569;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--marhaba-surface);
+  color: var(--marhaba-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.marhaba-hero-grid {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(56, 202, 200, 0.14), transparent 42%),
+    radial-gradient(circle at 80% 10%, rgba(35, 66, 146, 0.28), transparent 48%),
+    linear-gradient(180deg, #091224 0%, #101E3F 58%, #152852 100%);
+}
