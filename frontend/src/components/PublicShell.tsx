@@ -28,14 +28,14 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
             <BrandLogo />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Hauptnavigation">
+          <nav className="hidden xl:flex items-center gap-1" aria-label="Hauptnavigation">
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     active
                       ? "bg-[#101E3F]/5 text-[#234292]"
                       : "text-slate-600 hover:text-[#0B1528] hover:bg-slate-100/80"
@@ -47,24 +47,24 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <Link
               href="/s/berliner-kaffee"
-              className="px-3.5 py-2 text-sm font-medium text-slate-700 hover:text-[#234292] transition-colors"
+              className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-[#234292] whitespace-nowrap transition-colors"
             >
               Demo-Shop
             </Link>
             <Link
               href="/login"
-              className="px-4 py-2 text-sm font-medium text-[#101E3F] border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+              className="px-4 py-2 text-sm font-medium text-[#101E3F] border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap transition-colors"
             >
               Anmelden
             </Link>
             <Link
               href="/register"
-              className="px-4 py-2 text-sm font-semibold text-white bg-[#234292] hover:bg-[#1A3374] rounded-lg shadow-sm transition-colors"
+              className="px-4 py-2 text-sm font-semibold text-white bg-[#234292] hover:bg-[#1A3374] rounded-lg shadow-sm whitespace-nowrap transition-colors"
             >
-              Händlerkonto erstellen
+              Konto starten
             </Link>
           </div>
 

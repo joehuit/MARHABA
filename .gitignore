@@ -11,8 +11,10 @@ __pycache__/
 .venv/
 venv/
 
-# Local dev media storage & test DBs
+# Local dev media storage, test DBs & portable PostgreSQL
 backend/storage_data/
+.local_pg/
+.marhaba_pids
 *.db
 *.db-wal
 *.db-shm

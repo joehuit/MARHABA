@@ -9,7 +9,7 @@ import { apiRequest, saveSession, StoredSession } from "@/lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("merchant@marhaba.local");
+  const [email, setEmail] = useState("merchant@marhaba-demo.de");
   const [password, setPassword] = useState("MerchantMarhaba2026!");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -89,8 +89,8 @@ export default function LoginPage() {
 
           <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1">
             <div className="font-semibold text-slate-800">Lokale Demo-Zugänge (nach Seed):</div>
-            <div>Händler: <code className="font-mono">merchant@marhaba.local</code> / <code className="font-mono">MerchantMarhaba2026!</code></div>
-            <div>Admin: <code className="font-mono">admin@marhaba.local</code> / <code className="font-mono">AdminMarhaba2026!</code></div>
+            <div>Händler: <code className="font-mono">merchant@marhaba-demo.de</code> / <code className="font-mono">MerchantMarhaba2026!</code></div>
+            <div>Admin: <code className="font-mono">admin@marhaba-demo.de</code> / <code className="font-mono">AdminMarhaba2026!</code></div>
           </div>
 
           <p className="text-center text-sm text-slate-600">

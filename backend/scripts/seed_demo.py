@@ -31,10 +31,10 @@ def seed_demo_data() -> None:
         apply_rls_context(db, is_platform_admin=True)
 
         # 1. Platform Owner Admin (Local Dev Demo Only)
-        admin = db.query(User).filter(User.email == "admin@marhaba.local").first()
+        admin = db.query(User).filter(User.email == "admin@marhaba-demo.de").first()
         if not admin:
             admin = User(
-                email="admin@marhaba.local",
+                email="admin@marhaba-demo.de",
                 password_hash=hash_password("AdminMarhaba2026!"),
                 full_name="MARHABA Plattform-Admin",
                 preferred_language="de",
@@ -69,7 +69,7 @@ def seed_demo_data() -> None:
         # 3. Demo Merchant 1: Berliner Kaffeerösterei (berliner-kaffee.localhost:3000)
         demo_merchants = [
             {
-                "email": "merchant@marhaba.local",
+                "email": "merchant@marhaba-demo.de",
                 "password": "MerchantMarhaba2026!",
                 "full_name": "Stefan Richter",
                 "legal_name": "Berliner Kaffeerösterei GmbH",
@@ -90,7 +90,7 @@ def seed_demo_data() -> None:
                 ],
             },
             {
-                "email": "nordic@marhaba.local",
+                "email": "nordic@marhaba-demo.de",
                 "password": "MerchantMarhaba2026!",
                 "full_name": "Klara Lindner",
                 "legal_name": "Nordlicht Wohnkultur GmbH",

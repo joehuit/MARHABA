@@ -404,7 +404,7 @@ export default function MerchantDashboardPage() {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id as Tab)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-left whitespace-nowrap transition-colors ${
                   tab === item.id
                     ? "bg-[#234292] text-white"
                     : "text-slate-300 hover:bg-white/5 hover:text-white"
@@ -458,6 +458,28 @@ export default function MerchantDashboardPage() {
             </button>
           </div>
         </header>
+
+        <div className="md:hidden bg-[#0B1528] text-white px-4 py-2.5 flex gap-2 overflow-x-auto">
+          {[
+            { id: "overview", label: "Übersicht" },
+            { id: "products", label: "Produkte" },
+            { id: "orders", label: "Bestellungen" },
+            { id: "store", label: "Shop" },
+            { id: "customers", label: "Kunden" },
+            { id: "settings", label: "POS" },
+          ].map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setTab(m.id as Tab)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
+                tab === m.id ? "bg-[#234292] text-white" : "bg-white/10 text-slate-300"
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
 
         <main className="p-6 max-w-6xl w-full mx-auto space-y-6">
           {statusMsg && (

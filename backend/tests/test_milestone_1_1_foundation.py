@@ -118,9 +118,12 @@ def test_postgres_rls_and_primary_device_sql_generated_by_alembic(capsys):
 
 
 def test_inventory_available_stock_formula_and_audit_log(db_session):
+    from app.core.database import apply_rls_context
+
     merchant = Merchant(legal_name="Bäckerei Müller GmbH", display_name="Bäckerei Müller")
     db_session.add(merchant)
     db_session.flush()
+    apply_rls_context(db_session, merchant_id=merchant.id, is_platform_admin=False)
 
     store = Store(
         merchant_id=merchant.id,

@@ -181,6 +181,7 @@ def login_user(
     email_norm = req.email.strip().lower()
     user = db.query(User).filter(User.email == email_norm).first()
     if user is None or not verify_password(req.password, user.password_hash):
+        apply_rls_context(db, is_platform_admin=True)
         write_audit_log(
             db,
             action="USER_LOGIN_FAILED",
@@ -237,6 +238,7 @@ def rotate_refresh_token(
 
     # Replay / reuse detection: if an already-revoked token is presented again, revoke entire family!
     if rt.revoked_at is not None:
+        apply_rls_context(db, is_platform_admin=True)
         db.query(RefreshToken).filter(
             RefreshToken.family_id == rt.family_id,
             RefreshToken.revoked_at.is_(None),
@@ -318,6 +320,7 @@ def change_password(
 
     now = datetime.now(timezone.utc)
     user.password_hash = hash_password(req.new_password)
+    apply_rls_context(db, merchant_id=merchant_id, is_platform_admin=(merchant_id is None))
     db.query(RefreshToken).filter(
         RefreshToken.user_id == user.id,
         RefreshToken.revoked_at.is_(None),

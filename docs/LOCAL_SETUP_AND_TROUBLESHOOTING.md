@@ -63,9 +63,9 @@ npm.cmd install
 | MARHABA CLOUD API Docs | `http://127.0.0.1:8000/api/docs` |
 
 ### Local Demo Credentials (Created by `seed_demo.py`)
-- **Merchant 1:** `merchant@marhaba.local` / `MerchantMarhaba2026!`
-- **Merchant 2:** `nordic@marhaba.local` / `MerchantMarhaba2026!`
-- **Platform Admin:** `admin@marhaba.local` / `AdminMarhaba2026!`
+- **Merchant 1:** `merchant@marhaba-demo.de` / `MerchantMarhaba2026!`
+- **Merchant 2:** `nordic@marhaba-demo.de` / `MerchantMarhaba2026!`
+- **Platform Admin:** `admin@marhaba-demo.de` / `AdminMarhaba2026!`
 
 ---
 
