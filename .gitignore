@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
 # Python
 __pycache__/
@@ -11,20 +13,30 @@ __pycache__/
 .venv/
 venv/
 
-# Local dev media storage, test DBs & portable PostgreSQL
+# Local dev media storage, test DBs, backups & portable PostgreSQL
 backend/storage_data/
 .local_pg/
 .marhaba_pids
 *.db
 *.db-wal
 *.db-shm
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*.bak
+*.log
 
-# Node / Next.js
+# Local verification reports & screenshots
+reports/
+
+# Node / Next.js / TypeScript build artifacts
 node_modules/
 .next/
 out/
 dist/
 .turbo/
+*.tsbuildinfo
 
 # OS / IDE
 .DS_Store

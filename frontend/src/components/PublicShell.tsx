@@ -4,38 +4,41 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useLocale } from "@/i18n/LocaleContext";
 import { BrandLogo } from "./BrandLogo";
-
-const NAV_LINKS = [
-  { href: "/platform", label: "Plattform" },
-  { href: "/pos", label: "MARHABA POS" },
-  { href: "/store", label: "MARHABA STORE" },
-  { href: "/dashboard-info", label: "Dashboard" },
-  { href: "/features", label: "Funktionen" },
-  { href: "/about", label: "Über uns" },
-  { href: "/contact", label: "Kontakt" },
-];
+import { LanguageSelector } from "./LanguageSelector";
 
 export function PublicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
+
+  const navLinks = [
+    { href: "/platform", label: t.nav.platform },
+    { href: "/pos", label: t.nav.pos },
+    { href: "/store", label: t.nav.store },
+    { href: "/dashboard-info", label: t.nav.dashboard },
+    { href: "/features", label: t.nav.features },
+    { href: "/about", label: t.nav.about },
+    { href: "/contact", label: t.nav.contact },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F9FC] text-[#0F172A]">
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <Link href="/" className="shrink-0">
             <BrandLogo />
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-1" aria-label="Hauptnavigation">
-            {NAV_LINKS.map((item) => {
+          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary Navigation">
+            {navLinks.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     active
                       ? "bg-[#101E3F]/5 text-[#234292]"
                       : "text-slate-600 hover:text-[#0B1528] hover:bg-slate-100/80"
@@ -47,55 +50,62 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/s/berliner-kaffee"
-              className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-[#234292] whitespace-nowrap transition-colors"
-            >
-              Demo-Shop
-            </Link>
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <LanguageSelector />
             <Link
               href="/login"
-              className="px-4 py-2 text-sm font-medium text-[#101E3F] border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap transition-colors"
+              className="px-3.5 py-2 text-sm font-medium text-[#101E3F] border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap transition-colors"
             >
-              Anmelden
+              {t.nav.login}
             </Link>
             <Link
               href="/register"
-              className="px-4 py-2 text-sm font-semibold text-white bg-[#234292] hover:bg-[#1A3374] rounded-lg shadow-sm whitespace-nowrap transition-colors"
+              className="px-3.5 py-2 text-sm font-semibold text-white bg-[#234292] hover:bg-[#1A3374] rounded-lg shadow-sm whitespace-nowrap transition-colors"
             >
-              Konto starten
+              {t.nav.startAccount}
             </Link>
           </div>
 
-          <button
-            type="button"
-            className="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Menü umschalten"
-          >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="flex lg:hidden items-center gap-2">
+            <LanguageSelector compact />
+            <button
+              type="button"
+              data-testid="mobile-menu-toggle"
+              className="p-2 rounded-lg text-slate-700 hover:bg-slate-100 min-w-[40px] min-h-[40px] flex items-center justify-center"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={t.common.menuToggle}
+            >
+              {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {open && (
-          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
-            {NAV_LINKS.map((item) => (
+          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
+            {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
+                className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
               >
                 {item.label}
               </Link>
             ))}
-            <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
-              <Link href="/login" onClick={() => setOpen(false)} className="px-4 py-2 text-center text-sm font-medium border border-slate-200 rounded-lg">
-                Anmelden
+            <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
+              <Link
+                href="/login"
+                onClick={() => setOpen(false)}
+                className="px-4 py-2.5 text-center text-sm font-medium border border-slate-200 rounded-xl"
+              >
+                {t.nav.login}
               </Link>
-              <Link href="/register" onClick={() => setOpen(false)} className="px-4 py-2 text-center text-sm font-semibold text-white bg-[#234292] rounded-lg">
-                Händlerkonto erstellen
+              <Link
+                href="/register"
+                onClick={() => setOpen(false)}
+                className="px-4 py-2.5 text-center text-sm font-semibold text-white bg-[#234292] rounded-xl"
+              >
+                {t.nav.startAccount}
               </Link>
             </div>
           </div>
@@ -105,47 +115,48 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
 
       <footer className="bg-[#0B1528] text-slate-300 border-t border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
           <div className="space-y-4">
             <BrandLogo dark />
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Integrierte Handelstechnologie für unabhängige Händler in Deutschland:
-              Offline-erstes Windows-Kassensystem, eigener Online-Shop und sichere Cloud-Synchronisation.
-            </p>
-            <p className="text-xs text-slate-500">
-              Wave 1 Fokus: Deutschland (DE) · Währung: EUR (€) · Lokale Entwicklungsinstanz
-            </p>
+            <p className="text-sm text-slate-400 leading-relaxed">{t.footer.desc}</p>
+            <p className="text-xs text-slate-500">{t.footer.waveNote}</p>
           </div>
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">Ökosystem</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
+              {t.footer.ecosystem}
+            </h3>
             <ul className="space-y-2.5 text-sm">
-              <li><Link href="/platform" className="hover:text-[#38CAC8] transition-colors">Plattform-Übersicht</Link></li>
-              <li><Link href="/pos" className="hover:text-[#38CAC8] transition-colors">MARHABA POS (Windows)</Link></li>
-              <li><Link href="/store" className="hover:text-[#38CAC8] transition-colors">MARHABA STORE</Link></li>
-              <li><Link href="/dashboard-info" className="hover:text-[#38CAC8] transition-colors">Händler-Dashboard</Link></li>
+              <li><Link href="/platform" className="hover:text-[#38CAC8] transition-colors">{t.footer.platformOverview}</Link></li>
+              <li><Link href="/pos" className="hover:text-[#38CAC8] transition-colors">{t.footer.posWin}</Link></li>
+              <li><Link href="/store" className="hover:text-[#38CAC8] transition-colors">{t.footer.store}</Link></li>
+              <li><Link href="/dashboard-info" className="hover:text-[#38CAC8] transition-colors">{t.footer.merchantDashboard}</Link></li>
             </ul>
           </div>
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">Zugänge</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
+              {t.footer.access}
+            </h3>
             <ul className="space-y-2.5 text-sm">
-              <li><Link href="/login" className="hover:text-[#38CAC8] transition-colors">Händler-Login</Link></li>
-              <li><Link href="/register" className="hover:text-[#38CAC8] transition-colors">Registrierung</Link></li>
-              <li><Link href="/s/berliner-kaffee" className="hover:text-[#38CAC8] transition-colors">Demo-Storefront ansehen</Link></li>
-              <li><Link href="/admin" className="hover:text-[#38CAC8] transition-colors">MARHABA ADMIN</Link></li>
+              <li><Link href="/login" className="hover:text-[#38CAC8] transition-colors">{t.footer.merchantLogin}</Link></li>
+              <li><Link href="/register" className="hover:text-[#38CAC8] transition-colors">{t.footer.registration}</Link></li>
+              <li><Link href="/s/berliner-kaffee" className="hover:text-[#38CAC8] transition-colors">{t.footer.viewDemoStore}</Link></li>
+              <li><Link href="/admin" className="hover:text-[#38CAC8] transition-colors">{t.footer.admin}</Link></li>
             </ul>
           </div>
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">Rechtliches (Prüfhinweis)</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
+              {t.footer.legal}
+            </h3>
             <ul className="space-y-2.5 text-sm">
-              <li><Link href="/legal/impressum" className="hover:text-[#38CAC8] transition-colors">Impressum (Platzhalter)</Link></li>
-              <li><Link href="/legal/datenschutz" className="hover:text-[#38CAC8] transition-colors">Datenschutzerklärung (Platzhalter)</Link></li>
-              <li><Link href="/legal/widerruf" className="hover:text-[#38CAC8] transition-colors">Widerrufsbelehrung (Platzhalter)</Link></li>
-              <li><Link href="/contact" className="hover:text-[#38CAC8] transition-colors">Kontakt</Link></li>
+              <li><Link href="/legal/impressum" className="hover:text-[#38CAC8] transition-colors">{t.footer.impressum}</Link></li>
+              <li><Link href="/legal/datenschutz" className="hover:text-[#38CAC8] transition-colors">{t.footer.privacy}</Link></li>
+              <li><Link href="/legal/widerruf" className="hover:text-[#38CAC8] transition-colors">{t.footer.withdrawal}</Link></li>
+              <li><Link href="/contact" className="hover:text-[#38CAC8] transition-colors">{t.footer.contact}</Link></li>
             </ul>
           </div>
         </div>
         <div className="border-t border-slate-800/80 py-5 px-4 text-center text-xs text-slate-500">
-          © 2026 MARHABA Platform. Alle rechtlichen Texte sind vor einem kommerziellen Start in Deutschland juristisch zu prüfen.
+          {t.footer.copyright}
         </div>
       </footer>
     </div>

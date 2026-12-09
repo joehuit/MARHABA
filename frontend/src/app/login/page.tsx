@@ -5,10 +5,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Lock } from "lucide-react";
 import { PublicShell } from "@/components/PublicShell";
+import { useLocale } from "@/i18n/LocaleContext";
 import { apiRequest, saveSession, StoredSession } from "@/lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { t } = useLocale();
+  const a = t.auth;
   const [email, setEmail] = useState("merchant@marhaba-demo.de");
   const [password, setPassword] = useState("MerchantMarhaba2026!");
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +34,7 @@ export default function LoginPage() {
         router.push("/app");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Anmeldung fehlgeschlagen.");
+      setError(err instanceof Error ? err.message : a.loginError);
     } finally {
       setLoading(false);
     }
@@ -39,16 +42,14 @@ export default function LoginPage() {
 
   return (
     <PublicShell>
-      <section className="mx-auto max-w-md px-4 py-16">
-        <div className="rounded-2xl bg-white border border-slate-200 p-8 shadow-sm space-y-6">
+      <section className="mx-auto max-w-md px-4 py-12 sm:py-16">
+        <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
           <div className="space-y-1">
             <div className="w-10 h-10 rounded-xl bg-[#101E3F] text-[#38CAC8] flex items-center justify-center mb-3">
               <Lock className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl font-bold text-[#0B1528]">Anmelden</h1>
-            <p className="text-sm text-slate-600">
-              Zugang zum MARHABA Händler-Dashboard oder MARHABA ADMIN.
-            </p>
+            <h1 className="text-2xl font-bold text-[#0B1528]">{a.loginTitle}</h1>
+            <p className="text-sm text-slate-600">{a.loginSubtitle}</p>
           </div>
 
           {error && (
@@ -59,44 +60,52 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">E-Mail</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">{a.email}</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#234292]"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px] ltr-isolate focus:outline-none focus:ring-2 focus:ring-[#234292]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Passwort</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">{a.password}</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#234292]"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#234292]"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-[#234292] hover:bg-[#1A3374] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
+              className="w-full py-3 rounded-xl bg-[#234292] hover:bg-[#1A3374] disabled:opacity-60 text-white text-sm font-semibold transition-colors min-h-[44px]"
             >
-              {loading ? "Wird geprüft..." : "Anmelden"}
+              {loading ? a.loginBusy : a.loginBtn}
             </button>
           </form>
 
           <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1">
-            <div className="font-semibold text-slate-800">Lokale Demo-Zugänge (nach Seed):</div>
-            <div>Händler: <code className="font-mono">merchant@marhaba-demo.de</code> / <code className="font-mono">MerchantMarhaba2026!</code></div>
-            <div>Admin: <code className="font-mono">admin@marhaba-demo.de</code> / <code className="font-mono">AdminMarhaba2026!</code></div>
+            <div className="font-semibold text-slate-800">{a.demoHeading}</div>
+            <div>
+              {a.demoMerchant}{" "}
+              <code className="font-mono ltr-isolate">merchant@marhaba-demo.de</code> /{" "}
+              <code className="font-mono ltr-isolate">MerchantMarhaba2026!</code>
+            </div>
+            <div>
+              {a.demoAdmin}{" "}
+              <code className="font-mono ltr-isolate">admin@marhaba-demo.de</code> /{" "}
+              <code className="font-mono ltr-isolate">AdminMarhaba2026!</code>
+            </div>
           </div>
 
           <p className="text-center text-sm text-slate-600">
-            Noch kein Konto?{" "}
+            {a.noAccount}{" "}
             <Link href="/register" className="font-semibold text-[#234292] hover:underline">
-              Händlerkonto erstellen
+              {a.createAccountLink}
             </Link>
           </p>
         </div>

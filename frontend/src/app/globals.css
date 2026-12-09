@@ -19,13 +19,26 @@
 html {
   scroll-behavior: smooth;
   font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+html[dir="rtl"] {
+  font-family: "Segoe UI", "Tahoma", "Arial", system-ui, sans-serif;
 }
 
 body {
   background: var(--marhaba-surface);
   color: var(--marhaba-ink);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Keep prices, SKUs, emails, URLs, and order numbers clean in RTL mode */
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 @media (prefers-reduced-motion: reduce) {
