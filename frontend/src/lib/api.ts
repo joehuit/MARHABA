@@ -1,5 +1,15 @@
-export const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000/api/v1";
+function resolveApiBase(): string {
+  const raw = (process.env.NEXT_PUBLIC_API_BASE_URL || "").trim();
+  if (!raw) {
+    return "http://127.0.0.1:8000/api/v1";
+  }
+  const withScheme =
+    raw.startsWith("http://") || raw.startsWith("https://") ? raw : `https://${raw}`;
+  const clean = withScheme.replace(/\/+$/, "");
+  return clean.endsWith("/api/v1") ? clean : `${clean}/api/v1`;
+}
+
+export const API_BASE = resolveApiBase();
 
 export function formatEUR(amount: string | number): string {
   const num = typeof amount === "string" ? parseFloat(amount) : amount;

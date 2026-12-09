@@ -67,6 +67,17 @@ class Settings(BaseSettings):
 
     # CORS
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    cors_origin_regex: str = ""
+
+    @field_validator("database_url")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        url = value.strip()
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg://" + url[len("postgres://"):]
+        if url.startswith("postgresql://"):
+            return "postgresql+psycopg://" + url[len("postgresql://"):]
+        return url
 
     @field_validator("wave1_currency_code")
     @classmethod
@@ -93,7 +104,15 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> List[str]:
-        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        origins: List[str] = []
+        for raw in self.cors_origins.split(","):
+            item = raw.strip().rstrip("/")
+            if not item:
+                continue
+            if not item.startswith("http://") and not item.startswith("https://"):
+                item = f"https://{item}"
+            origins.append(item)
+        return origins
 
     @property
     def is_postgres(self) -> bool:
