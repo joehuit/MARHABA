@@ -202,7 +202,7 @@ def main() -> None:
         # Switch Dashboard to Arabic RTL on mobile & verify zero overflow
         select_language(page, "ar")
         assert page.evaluate("() => document.documentElement.dir") == "rtl"
-        assert "لوحة تحكم التاجر" in page.inner_text("body")
+        page.wait_for_selector("text=لوحة تحكم التاجر", timeout=15000)
         assert_no_horizontal_overflow(page, "Dashboard AR RTL 390x844")
         report["mobile_flows"]["dashboard_mobile_drawer_and_ar_rtl"] = True
 
@@ -226,7 +226,7 @@ def main() -> None:
 
         select_language(page, "ar")
         assert page.evaluate("() => document.documentElement.dir") == "rtl"
-        assert "سجل تدقيق المنصة" in page.inner_text("body")
+        page.wait_for_selector("text=سجل تدقيق المنصة", timeout=15000)
         assert_no_horizontal_overflow(page, "Admin AR RTL 390x844")
         report["mobile_flows"]["admin_mobile_and_ar_rtl"] = True
 
