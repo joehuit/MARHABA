@@ -10,9 +10,11 @@ import { FadeUp, StaggerCard, StaggerGrid } from "./MotionPrimitives";
 export function InfoPageTemplate({
   pageKey,
   ctaHref = "/register",
+  children,
 }: {
   pageKey: keyof TranslationDict["pages"];
   ctaHref?: string;
+  children?: React.ReactNode;
 }) {
   const { t } = useLocale();
   const data = t.pages[pageKey];
@@ -34,6 +36,8 @@ export function InfoPageTemplate({
           </FadeUp>
         </div>
       </section>
+
+      {children && <div className="pt-10 sm:pt-12">{children}</div>}
 
       <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">

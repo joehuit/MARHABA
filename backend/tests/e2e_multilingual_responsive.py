@@ -34,9 +34,9 @@ VIEWPORTS = [
 
 EXPECTED_HOME_HERO = {
     "de": "Ihr Kassensystem im Laden.",
-    "en": "Your POS in the store.",
-    "fr": "Votre caisse en magasin.",
-    "ar": "نظام الكاشير في متجرك.",
+    "en": "Run Your Physical Store",
+    "fr": "Pilotez votre magasin physique",
+    "ar": "أدِر متجرك على أرض الواقع",
 }
 
 
@@ -71,6 +71,14 @@ def main() -> None:
         page.goto(FRONTEND_URL, wait_until="networkidle")
         assert page.evaluate("() => document.documentElement.lang") == "de"
         assert page.evaluate("() => document.documentElement.dir") == "ltr"
+
+        # Verify all images on the commercial homepage load cleanly (no broken images)
+        img_check = page.evaluate(
+            "() => Array.from(document.querySelectorAll('img')).map(i => ({src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0}))"
+        )
+        broken_imgs = [x for x in img_check if not x["ok"]]
+        assert not broken_imgs, f"Broken images on homepage: {broken_imgs}"
+        report["homepage_images_verified"] = len(img_check)
 
         for code, expected_text in EXPECTED_HOME_HERO.items():
             select_language(page, code)
