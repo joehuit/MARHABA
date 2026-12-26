@@ -38,12 +38,12 @@ def submit_public_inquiry(payload: PublicInquiryCreate, db: Session = Depends(ge
     ref = f"INQ-{uuid.uuid4().hex[:8].upper()}"
     entry = AuditLog(
         merchant_id=None,
-        actor_type="public_visitor",
-        actor_id=None,
+        actor_type="PUBLIC_VISITOR",
+        actor_user_id=None,
         action=f"public.inquiry.{payload.interest_type}",
         entity_type="sales_inquiry",
         entity_id=ref,
-        metadata_json={
+        details={
             "reference_code": ref,
             "full_name": payload.full_name.strip(),
             "email": str(payload.email).strip().lower(),
